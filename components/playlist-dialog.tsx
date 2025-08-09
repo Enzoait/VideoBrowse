@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogT
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { useLibraryStore } from "@/lib/store"
+import { toast } from "sonner"
 
 export default function PlaylistDialog({
   videoId,
@@ -44,7 +45,7 @@ export default function PlaylistDialog({
     <Dialog open={isOpen} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="secondary">
-          <Plus className="h-4 w-4 mr-2" />
+          <Plus className="h-4 w-4 " />
           Save to playlist
         </Button>
       </DialogTrigger>
@@ -66,8 +67,18 @@ export default function PlaylistDialog({
                       id={`pl-${pl.id}`}
                       checked={checked}
                       onCheckedChange={(v) => {
-                        if (v) addTo(pl.id, videoId)
-                        else removeFrom(pl.id, videoId)
+                        if (v) try {
+                          addTo(pl.id, videoId)
+                          toast.success(`Video added to playlist "${pl.name}"`)
+                        } catch (error) {
+                          toast.error("Failed to add video to playlist. Please try again.")
+                        }
+                        else try {
+                          removeFrom(pl.id, videoId)
+                          toast.info(`Video removed from playlist "${pl.name}"`)
+                        } catch (error) {
+                          toast.error("Failed to remove video from playlist. Please try again.")
+                        }
                       }}
                     />
                     <label
@@ -91,9 +102,14 @@ export default function PlaylistDialog({
               onClick={() => {
                 const trimmed = name.trim()
                 if (!trimmed) return
-                const id = createPlaylist(trimmed)
-                addTo(id, videoId)
-                setName("")
+                try {
+                  const id = createPlaylist(trimmed)
+                  addTo(id, videoId)
+                  setName("")
+                  toast.success(`Playlist "${trimmed}" created and video added!`)
+                } catch (error) {
+                  toast.error("Failed to create playlist. Please try again.")
+                }
               }}
             >
               Create

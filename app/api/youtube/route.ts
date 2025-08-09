@@ -3,7 +3,7 @@ import { parseYouTubeId, parseISODuration } from "@/lib/youtube"
 
 export async function POST(req: Request) {
   try {
-    const { url, key } = (await req.json()) as { url?: string; key?: string }
+    const { url } = (await req.json()) as { url?: string }
     if (!url) {
       return NextResponse.json({ error: "Missing 'url' in body" }, { status: 400 })
     }
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unable to extract YouTube video ID from URL" }, { status: 400 })
     }
 
-    const apiKey = process.env.YOUTUBE_API_KEY || key
+    const apiKey = process.env.YOUTUBE_API_KEY
     if (!apiKey) {
       return NextResponse.json(
         { error: "API key not configured. Set YOUTUBE_API_KEY or provide 'key' in body." },

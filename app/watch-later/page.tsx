@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import Header from "@/components/header"
+import Footer from "@/components/footer"
 import { useLibraryStore } from "@/lib/store"
 import VideoCard from "@/components/video-card"
 
@@ -42,6 +43,7 @@ export default function WatchLaterPage() {
           </section>
         )}
       </main>
+      <Footer />
     </div>
   )
 }

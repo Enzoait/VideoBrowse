@@ -4,7 +4,7 @@ export type Video = {
   channel: string
   provider: "direct" | "youtube"
   src?: string // only for direct videos (mp4)
-  youtubeId?: string // only for youtube videos
+  youtubeId: string // only for youtube videos
   poster: string
   duration: number
   views: number

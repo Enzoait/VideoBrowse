@@ -11,17 +11,28 @@ import {
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu"
 
+import { useEffect, useState } from "react"
+
 export default function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Toggle theme" title="Theme">
-          {resolvedTheme === "dark" ? (
-            <Moon className="h-4 w-4" />
-          ) : resolvedTheme === "light" ? (
-            <Sun className="h-4 w-4" />
+          {mounted ? (
+            resolvedTheme === "dark" ? (
+              <Moon className="h-4 w-4" />
+            ) : resolvedTheme === "light" ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Laptop className="h-4 w-4" />
+            )
           ) : (
             <Laptop className="h-4 w-4" />
           )}

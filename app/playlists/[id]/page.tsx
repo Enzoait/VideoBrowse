@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { ChevronLeft, Pencil } from "lucide-react"
 import { useState } from "react"
 import { Input } from "@/components/ui/input"
+import Footer from "@/components/footer";
 
 export default function PlaylistDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -108,6 +109,7 @@ export default function PlaylistDetailPage() {
           </section>
         )}
       </main>
+      <Footer />
     </div>
   )
 }

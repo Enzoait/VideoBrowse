@@ -1,25 +1,29 @@
-"use client"
+"use client";
 
-import { useMemo, useState } from "react"
-import { useParams, useRouter } from "next/navigation"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ChevronLeft } from "lucide-react"
-import { useLibraryStore } from "@/lib/store"
-import YouTubeFrame from "@/components/youtube-frame"
+import { useMemo, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft } from "lucide-react";
+import { useLibraryStore } from "@/lib/store";
+import YouTubeFrame from "@/components/youtube-frame";
+import Footer from "@/components/footer";
 
-import Header from "@/components/header"
-import LikeDislike from "@/components/like-dislike"
-import WatchLaterButton from "@/components/watch-later-button"
-import PlaylistDialog from "@/components/playlist-dialog"
+import Header from "@/components/header";
+import LikeDislike from "@/components/like-dislike";
+import WatchLaterButton from "@/components/watch-later-button";
+import PlaylistDialog from "@/components/playlist-dialog";
 
 export default function VideoPage() {
-  const { id } = useParams<{ id: string }>()
-  const router = useRouter()
-  const userVideos = useLibraryStore((s) => s.userVideos)
-  const video = useMemo(() => userVideos.find((v) => v.id === id), [userVideos, id])
-  const [playlistOpen, setPlaylistOpen] = useState(false)
-  const addRecent = useLibraryStore((s) => s.addRecent)
+  const { id } = useParams<{ id: string }>();
+  const router = useRouter();
+  const userVideos = useLibraryStore((s) => s.userVideos);
+  const video = useMemo(
+    () => userVideos.find((v) => v.id === id),
+    [userVideos, id]
+  );
+  const [playlistOpen, setPlaylistOpen] = useState(false);
+  const addRecent = useLibraryStore((s) => s.addRecent);
 
   if (!video) {
     return (
@@ -31,11 +35,13 @@ export default function VideoPage() {
               <ChevronLeft className="h-4 w-4" />
               Back
             </Button>
-            <div className="text-sm text-muted-foreground">Video not found.</div>
+            <div className="text-sm text-muted-foreground">
+              Video not found.
+            </div>
           </div>
         </main>
       </div>
-    )
+    );
   }
 
   return (
@@ -61,7 +67,11 @@ export default function VideoPage() {
           <div className="flex flex-wrap items-center gap-2">
             <LikeDislike videoId={video.id} />
             <WatchLaterButton videoId={video.id} />
-            <PlaylistDialog videoId={video.id} open={playlistOpen} onOpenChange={setPlaylistOpen} />
+            <PlaylistDialog
+              videoId={video.id}
+              open={playlistOpen}
+              onOpenChange={setPlaylistOpen}
+            />
           </div>
           {video.description ? (
             <div className="prose prose-sm dark:prose-invert max-w-none">
@@ -77,26 +87,42 @@ export default function VideoPage() {
               .filter((v) => v.id !== video.id)
               .slice(0, 6)
               .map((v) => (
-                <div key={v.id} className="flex gap-3 items-start" role="listitem">
-                  <a href={`/video/${v.id}`} className="block w-44 shrink-0 overflow-hidden rounded-lg">
+                <div
+                  key={v.id}
+                  className="flex gap-3 items-start"
+                  role="listitem"
+                >
+                  <a
+                    href={`/video/${v.id}`}
+                    className="block w-44 shrink-0 overflow-hidden rounded-lg"
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={v.poster || "/placeholder.svg?height=96&width=176&query=youtube%20thumbnail"}
+                      src={
+                        v.poster ||
+                        "/placeholder.svg?height=96&width=176&query=youtube%20thumbnail"
+                      }
                       alt={`${v.title} thumbnail`}
                       className="w-44 h-24 object-cover transition-transform group-hover:scale-[1.02]"
                     />
                   </a>
                   <div className="min-w-0">
-                    <a href={`/video/${v.id}`} className="font-medium line-clamp-2 hover:underline">
+                    <a
+                      href={`/video/${v.id}`}
+                      className="font-medium line-clamp-2 hover:underline"
+                    >
                       {v.title}
                     </a>
-                    <div className="text-xs text-muted-foreground">{v.channel}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {v.channel}
+                    </div>
                   </div>
                 </div>
               ))}
           </div>
         </section>
       </main>
+      <Footer />
     </div>
-  )
+  );
 }

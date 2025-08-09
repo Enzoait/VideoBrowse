@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Plus, Trash } from "lucide-react"
+import { toast } from "sonner"
+import Footer from "@/components/footer";
 
 export default function PlaylistsPage() {
   const playlists = useLibraryStore((s) => s.playlists)
@@ -34,11 +36,16 @@ export default function PlaylistsPage() {
               onClick={() => {
                 const trimmed = name.trim()
                 if (!trimmed) return
-                createPlaylist(trimmed)
+                try {
+                  createPlaylist(trimmed)
+                  toast.success(`Playlist "${trimmed}" created!`)
+                } catch (error) {
+                  toast.error("Failed to create playlist. Please try again.")
+                }
                 setName("")
               }}
             >
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-4 w-4" />
               Create
             </Button>
           </CardContent>
@@ -65,7 +72,14 @@ export default function PlaylistsPage() {
                         variant="ghost"
                         size="icon"
                         aria-label={`Delete playlist ${pl.name}`}
-                        onClick={() => deletePlaylist(pl.id)}
+                        onClick={() => {
+                          try {
+                            deletePlaylist(pl.id)
+                            toast.info(`Playlist "${pl.name}" deleted!`)
+                          } catch (error) {
+                            toast.error("Failed to delete playlist. Please try again.")
+                          }
+                        }}
                       >
                         <Trash className="h-4 w-4" />
                       </Button>
@@ -77,6 +91,7 @@ export default function PlaylistsPage() {
           )}
         </section>
       </main>
+      <Footer />
     </div>
   )
 }

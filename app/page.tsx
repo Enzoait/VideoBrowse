@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 import Header from "@/components/header"
+import Footer from "@/components/footer"
 import VideoCard from "@/components/video-card"
 
 export default function Page() {
@@ -64,6 +65,7 @@ export default function Page() {
           </section>
         )}
       </main>
+      <Footer />
     </div>
   )
 }
