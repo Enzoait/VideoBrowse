@@ -13,8 +13,6 @@ I made this project to see how far AI has come in terms of capacities to build a
 
 Almost the entirety of the project has been built by the AI with only the changes and additions provided by the latest commit being mines.
 
-For more info about the prompts I used you can [check the full conversation on v0](https://v0.dev/chat/projects/NafD8g92xqx).
-
 ## Overview 
 
 This is a simple VideoBrowser application allowing the user to add, manage and watch videos using the [YouTube's API](https://developers.google.com/youtube/v3?hl=fr).
